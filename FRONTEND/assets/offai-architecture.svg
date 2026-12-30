@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" fill="none">
+  <rect width="920" height="300" rx="16" fill="#0b101d" stroke="rgba(255,255,255,0.1)"/>
+  <text x="460" y="36" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">OFFAI Local Architecture (Zero Cloud Calls)</text>
+
+  <!-- Box 1: Desktop App UI -->
+  <rect x="34" y="72" width="230" height="186" rx="14" fill="#131c31" stroke="#38bdf8" stroke-width="2"/>
+  <text x="149" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#38bdf8">FRONTEND (Desktop App)</text>
+  <text x="149" y="132" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Frosted Glass Composer</text>
+  <text x="149" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Animated Aurora UI</text>
+  <text x="149" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Silent Screen Share + File</text>
+  <text x="149" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Human-Approved CMD</text>
+  <text x="149" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Offline Voice TTS</text>
+
+  <!-- Arrow 1 -->
+  <path d="M268 165h66" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="301" y="153" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#94a3b8">SSE / REST</text>
+
+  <!-- Box 2: Backend -->
+  <rect x="338" y="72" width="244" height="186" rx="14" fill="#131c31" stroke="#6366f1" stroke-width="2"/>
+  <text x="460" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#a5b4fc">BACKEND (127.0.0.1)</text>
+  <text x="460" y="132" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Python Stdlib HTTP Server</text>
+  <text x="460" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Hardware Auto-Tuner</text>
+  <text x="460" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">llama-server (Vulkan GPU)</text>
+  <text x="460" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">Windows WinRT OCR</text>
+  <text x="460" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">24h Auto-Purge Engine</text>
+
+  <!-- Arrow 2 -->
+  <path d="M586 165h66" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="619" y="153" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#94a3b8">SQLite / GGUF</text>
+
+  <!-- Box 3: Google Drive -->
+  <rect x="656" y="72" width="230" height="186" rx="14" fill="#131c31" stroke="#22c55e" stroke-width="2"/>
+  <text x="771" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#4ade80">H:\My Drive\OFFAI</text>
+  <text x="771" y="132" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">models\ (Qwen2.5-3B, 1B)</text>
+  <text x="771" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">data\ (History + Memory DB)</text>
+  <text x="771" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">exports\ (Markdown Chats)</text>
+  <text x="771" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">logs\ (Runtime Logs)</text>
+  <text x="771" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#4ade80">Zero Local Data Leftover</text>
+</svg>

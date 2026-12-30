@@ -1,0 +1,19 @@
+{
+  "host": "127.0.0.1",
+  "port": 8421,
+  "llama_port": 8422,
+  "model_path": "H:\\My Drive\\OFFAI\\models\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "auto_tune": true,
+  "threads": 6,
+  "gpu_layers": 99,
+  "context_length": 4096,
+  "batch_size": 512,
+  "max_tokens": 1024,
+  "temperature": 0.65,
+  "top_p": 0.9,
+  "repeat_penalty": 1.1,
+  "system_prompt": "You are OFFAI, a fast, intelligent, completely offline AI assistant. Answer every question clearly, accurately, and thoroughly.",
+  "open_browser": true,
+  "app_mode": true,
+  "retention_hours": 24
+}

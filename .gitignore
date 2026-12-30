@@ -1,0 +1,12 @@
+# Large binaries, local runtime DLLs, and user data
+BACKEND/runtime/
+BACKEND/models/
+BACKEND/data/
+BACKEND/logs/
+*.gguf
+*.db
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

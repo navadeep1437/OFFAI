@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFAI — Offline AI Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/offai-logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Ambient Aurora -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/offai-logo.svg" alt="OFFAI" class="brand-logo" />
+        <div>
+          <div class="brand-title">OFFAI Studio</div>
+          <div class="brand-sub">100% Offline Local AI</div>
+        </div>
+      </div>
+
+      <button class="btn-primary new-chat-btn" id="newChatBtn">+ New Chat</button>
+
+      <input
+        type="search"
+        id="searchHistoryInput"
+        class="search-input"
+        placeholder="Search chats..."
+        autocomplete="off"
+      />
+
+      <div class="history-label">
+        <span>Recent (24h Auto-Clean)</span>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+
+      <div class="sidebar-footer">
+        <div class="hw-card" id="hwCard">
+          <div class="hw-row"><span>Engine</span><strong id="hwMode">Detecting...</strong></div>
+          <div class="hw-row"><span>Model</span><strong id="modelName">—</strong></div>
+          <div class="hw-row"><span>Drive</span><strong id="storageLoc" class="gdrive-indicator">Checking...</strong></div>
+          <div class="hw-row"><span>RAM / VRAM</span><strong id="hwMem">—</strong></div>
+        </div>
+        <div class="footer-btns">
+          <button class="btn-ghost btn-sm" id="openMemoryBtn">Memory</button>
+          <button class="btn-ghost btn-sm" id="openSettingsBtn">Settings</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="menuToggleBtn" title="Toggle sidebar">☰</button>
+          <span class="chat-title" id="activeChatTitle">New Chat</span>
+        </div>
+        <div class="topbar-right">
+          <select id="modeSelect" class="glass-select" title="Assistant Mode">
+            <option value="assistant">Mode: Universal</option>
+            <option value="cmd">Mode: Laptop CMD</option>
+            <option value="coder">Mode: Code Architect</option>
+            <option value="research">Mode: Deep Knowledge</option>
+          </select>
+          <button class="btn-ghost btn-sm" id="shareScreenBtn" title="Share screen & read context silently">Share Screen</button>
+          <button class="btn-ghost btn-sm hidden" id="exportBtn" title="Export & save to Google Drive">Export .md</button>
+          <span class="badge gdrive-badge hidden" id="gdriveBadge" title="Saved to H:\My Drive\OFFAI">Drive</span>
+          <span class="badge offline-badge" title="100% Localhost Offline">OFFLINE</span>
+          <span class="badge status-badge" id="statusBadge">Starting...</span>
+        </div>
+      </header>
+
+      <section class="messages-wrap" id="messagesWrap">
+        <div class="welcome-state" id="welcomeState">
+          <img src="assets/offai-logo.svg" alt="OFFAI" class="welcome-logo" />
+          <h1>OFFAI Studio</h1>
+          <p>Private offline AI with key-point memory, 24h auto-purge, silent screen reading, and CMD control.</p>
+          <div class="prompt-chips">
+            <button class="chip" data-mode="research" data-prompt="Explain how quantum computing differs from classical computing clearly with real-world examples.">Quantum vs Classical Computing</button>
+            <button class="chip" data-mode="cmd" data-prompt="Show a Windows cmd command to check disk space, RAM, and running processes.">System Health (CMD)</button>
+            <button class="chip" data-mode="coder" data-prompt="Write a clean Python script to organize files in a folder by extension.">File Organizer (Python)</button>
+            <button class="chip" data-mode="assistant" data-prompt="Give me a concise 5-step study plan to master data structures and algorithms.">DSA Study Plan</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <!-- Live Screen Share Preview Bar -->
+      <div class="screen-bar hidden" id="screenBar">
+        <video id="screenVideo" autoplay muted playsinline></video>
+        <div class="screen-bar-info">
+          <div class="screen-bar-title">Screen Sharing Active (Private Local OCR)</div>
+          <div class="screen-bar-sub" id="screenStatus">Click "Capture Screen" to let OFFAI read your screen silently.</div>
+        </div>
+        <div class="screen-bar-actions">
+          <button type="button" class="btn-primary btn-sm" id="ocrScreenBtn">Capture Screen</button>
+          <button type="button" class="btn-ghost btn-sm" id="stopScreenBtn">Stop</button>
+        </div>
+      </div>
+
+      <!-- Hidden Context Pills -->
+      <div class="pills-row">
+        <div class="context-pill hidden" id="screenContextPill">
+          <span id="screenContextLabel">Screen context ready (hidden from chat)</span>
+          <button type="button" class="btn-icon" id="clearScreenContextBtn" title="Remove screen context">✕</button>
+        </div>
+        <div class="context-pill hidden" id="fileContextPill">
+          <span id="fileContextLabel">File attached</span>
+          <button type="button" class="btn-icon" id="clearFileContextBtn" title="Remove attached file">✕</button>
+        </div>
+      </div>
+
+      <!-- Frosted Glass Composer -->
+      <footer class="composer-wrap">
+        <form class="composer" id="composerForm">
+          <input type="file" id="fileInput" class="hidden" accept=".txt,.md,.py,.js,.ts,.json,.csv,.log,.html,.css,.bat,.ps1" />
+          <button type="button" class="btn-icon attach-btn" id="attachFileBtn" title="Attach local text/code file">＋</button>
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask OFFAI anything... (Enter to send, Shift+Enter for new line)"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="btn-send" id="sendBtn" title="Send">Send</button>
+          <button type="button" class="btn-stop hidden" id="stopBtn" title="Stop generation">Stop</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Key-Point Memory Modal -->
+  <div class="modal-backdrop hidden" id="memoryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Key-Point Memory (Persistent)</h2>
+        <button class="btn-icon" id="closeMemoryBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">Key points are preserved on Google Drive even when 24h chat history auto-deletes.</p>
+        <div class="mem-add-row">
+          <input type="text" id="newMemoryInput" class="glass-input" placeholder="Add a key point (e.g. I prefer Python 3.12)..." />
+          <button type="button" class="btn-primary btn-sm" id="addMemoryBtn">Add</button>
+        </div>
+        <ul class="memory-list" id="memoryList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>OFFAI Settings &amp; Models</h2>
+        <button class="btn-icon" id="closeSettingsBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Active LLM Model</span>
+          <select id="setModelSelect" class="glass-select"></select>
+        </label>
+        <label class="field">
+          <span>System Prompt</span>
+          <textarea id="setSystemPrompt" rows="3"></textarea>
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Temperature (<em id="tempVal">0.65</em>)</span>
+            <input type="range" id="setTemperature" min="0" max="1.5" step="0.05" />
+          </label>
+          <label class="field">
+            <span>Top-P (<em id="topPVal">0.9</em>)</span>
+            <input type="range" id="setTopP" min="0.1" max="1.0" step="0.05" />
+          </label>
+          <label class="field">
+            <span>Max Tokens</span>
+            <input type="number" id="setMaxTokens" min="64" max="2048" step="64" />
+          </label>
+          <label class="field">
+            <span>Repeat Penalty</span>
+            <input type="number" id="setRepeatPenalty" min="1.0" max="1.5" step="0.05" />
+          </label>
+        </div>
+        <div class="hw-details" id="hwDetails"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelSettingsBtn">Cancel</button>
+        <button class="btn-primary" id="saveSettingsBtn">Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
