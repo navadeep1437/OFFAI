@@ -66,6 +66,7 @@ const els = {
   closeSettingsBtn: document.getElementById("closeSettingsBtn"),
   cancelSettingsBtn: document.getElementById("cancelSettingsBtn"),
   saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+  quitServerBtn: document.getElementById("quitServerBtn"),
   settingsModal: document.getElementById("settingsModal"),
   setModelSelect: document.getElementById("setModelSelect"),
   setSystemPrompt: document.getElementById("setSystemPrompt"),
@@ -706,6 +707,15 @@ els.openSettingsBtn.addEventListener("click", openSettings);
 els.closeSettingsBtn.addEventListener("click", closeSettings);
 els.cancelSettingsBtn.addEventListener("click", closeSettings);
 els.saveSettingsBtn.addEventListener("click", saveSettings);
+els.quitServerBtn.addEventListener("click", async () => {
+  if (!confirm("Shut down the OFFAI local server and model?")) return;
+  try {
+    await fetch("/api/shutdown", { method: "POST" });
+  } catch {}
+  closeSettings();
+  els.statusBadge.className = "badge status-badge error";
+  els.statusBadge.textContent = "Stopped";
+});
 els.setTemperature.addEventListener("input", () => (els.tempVal.textContent = els.setTemperature.value));
 els.setTopP.addEventListener("input", () => (els.topPVal.textContent = els.setTopP.value));
 

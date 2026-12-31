@@ -229,7 +229,7 @@ class OFFAIState:
                 str(int(self.config.get("gpu_layers", 0))),
                 "-b",
                 str(int(self.config.get("batch_size", 256))),
-                "--no-webui",
+                "--no-ui",
             ]
             if int(self.config.get("gpu_layers", 0)) > 0 and self.hardware.vulkan_device:
                 cmd.extend(["-dev", self.hardware.vulkan_device])
@@ -249,7 +249,7 @@ class OFFAIState:
                 creationflags=creationflags,
             )
 
-        deadline = time.monotonic() + 60.0
+        deadline = time.monotonic() + 150.0
         health_url = f"http://127.0.0.1:{self.llama_port}/health"
         while time.monotonic() < deadline:
             if self.llama_proc and self.llama_proc.poll() is not None:
@@ -263,10 +263,11 @@ class OFFAIState:
                 with urllib.request.urlopen(health_url, timeout=1.5) as resp:
                     if resp.status == 200:
                         self.llama_ready = True
+                        self.llama_error = None
                         logger.info("llama-server is ready.")
                         return
             except Exception:
-                time.sleep(0.35)
+                time.sleep(0.4)
 
         self.llama_error = "Timed out waiting for local model server to become ready."
         logger.error(self.llama_error)
@@ -491,6 +492,11 @@ class OFFAIHandler(BaseHTTPRequestHandler):
 
         if path == "/api/screen/ocr":
             self._handle_screen_ocr()
+            return
+
+        if path == "/api/shutdown":
+            self._send_json({"ok": True, "message": "Shutting down OFFAI..."})
+            threading.Timer(0.25, lambda: os._exit(0) if not STATE else (STATE.stop_llama(), os._exit(0))).start()
             return
 
         self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
@@ -776,6 +782,30 @@ def main() -> int:
     parser.add_argument("--no-browser", action="store_true", help="Do not open app/browser automatically")
     parser.add_argument("--check-only", action="store_true", help="Run hardware detection and exit")
     args = parser.parse_args()
+
+    # Single-instance guard: if OFFAI is already running on preferred port, open its window and exit
+    if not args.check_only:
+        cfg_tmp = {}
+        if CONFIG_PATH.exists():
+            try:
+                cfg_tmp = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        pref_host = cfg_tmp.get("host", "127.0.0.1")
+        pref_port = int(cfg_tmp.get("port", 8421))
+        existing_url = f"http://{pref_host}:{pref_port}"
+        try:
+            with urllib.request.urlopen(f"{existing_url}/api/status", timeout=1.2) as r:
+                if r.status == 200:
+                    logger.info("OFFAI already running at %s; focusing existing instance.", existing_url)
+                    if not args.no_browser and cfg_tmp.get("open_browser", True):
+                        if cfg_tmp.get("app_mode", True):
+                            _open_desktop_app(existing_url)
+                        else:
+                            webbrowser.open(existing_url)
+                    return 0
+        except Exception:
+            pass
 
     STATE = OFFAIState()
     if args.check_only:
